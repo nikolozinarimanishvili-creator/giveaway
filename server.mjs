@@ -118,7 +118,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/') return serveFile(res, 'public/index.html', 'text/html; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/setup' && !setupComplete) return serveFile(res, 'public/setup.html', 'text/html; charset=utf-8');
     if (req.method === 'GET' && url.pathname === '/admin') return serveFile(res, 'public/admin.html', 'text/html; charset=utf-8');
-    if (req.method === 'GET' && ['/styles.css', '/app.js', '/admin.js'].includes(url.pathname)) {
+    if (req.method === 'GET' && ['/styles.css', '/app.js', '/admin.js', '/setup.js'].includes(url.pathname)) {
       const types = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
       return serveFile(res, `public${url.pathname}`, types[path.extname(url.pathname)]);
     }
