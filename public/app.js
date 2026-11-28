@@ -1,32 +1,42 @@
 const form = document.querySelector('#signup-form');
 const message = document.querySelector('#form-message');
-const locationInput = document.querySelector('#location');
 const locationMessage = document.querySelector('#location-message');
-document.querySelector('#share-location').addEventListener('click', () => {
+let coordinates = null;
+let locationState = 'pending';
+const locationPromise = new Promise(resolve => {
   if (!navigator.geolocation) {
-    locationMessage.textContent = 'Location sharing is unavailable in this browser. You can type a city instead.';
+    locationState = 'unavailable';
+    locationMessage.textContent = 'This browser cannot provide location. Location will not be attached.';
+    resolve(null);
     return;
   }
-  locationMessage.textContent = 'Waiting for your browser’s location permission…';
   navigator.geolocation.getCurrentPosition(position => {
     const { latitude, longitude, accuracy } = position.coords;
-    locationInput.value = `GPS: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (±${Math.round(accuracy)} m)`;
-    locationMessage.textContent = 'Location added to the form. It will be shared with the demo admin when you submit.';
+    coordinates = `GPS: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (±${Math.round(accuracy)} m)`;
+    locationState = 'allowed';
+    locationMessage.textContent = 'Location permission granted. Coordinates will be shared with the demo admin when you submit.';
+    resolve(coordinates);
   }, error => {
-    const reason = error.code === error.PERMISSION_DENIED ? 'You denied location access.' : 'Your location could not be retrieved.';
-    locationMessage.textContent = `${reason} You can type a city instead.`;
+    locationState = error.code === error.PERMISSION_DENIED ? 'denied' : 'unavailable';
+    locationMessage.textContent = locationState === 'denied'
+      ? 'Location permission was declined. You can still submit your name and email; location will not be included.'
+      : 'Location could not be retrieved. You can still submit your name and email; location will not be included.';
+    resolve(null);
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 });
 form.addEventListener('submit', async event => {
   event.preventDefault();
   message.textContent = '';
   const data = Object.fromEntries(new FormData(form));
-  data.consent = form.elements.consent.checked;
+  if (locationState === 'pending') {
+    locationMessage.textContent = 'Please respond to your browser’s location request first.';
+    await locationPromise;
+  }
+  data.location = coordinates || 'Location not shared';
   try {
     const response = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Could not submit your entry.');
     message.className = 'form-message success'; message.textContent = result.message; form.reset();
-    locationMessage.textContent = 'Optional. Your browser will ask before sharing.';
   } catch (error) { message.className = 'form-message error'; message.textContent = error.message || 'Connection issue. Please try again.'; }
 });

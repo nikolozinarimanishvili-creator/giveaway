@@ -1,6 +1,6 @@
 # Good Things Giveaway Demo
 
-A clearly labeled, single-server giveaway demonstration. The public page collects a participant's display name, email address, and either a manually entered city/location or precise device coordinates when the participant chooses to share location through the browser permission prompt. It never asks for an email password or implies a real prize or Google/Gmail sponsorship.
+A clearly labeled, single-server giveaway demonstration. The public page asks for a participant's name and email, then requests device location through the browser's permission prompt. Coordinates are included with the signup only if permission is granted. It never asks for an email password or implies a real prize or Google/Gmail sponsorship.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ To change the admin password, stop the server, securely back up or remove `.env`
 
 ## What the demo does
 
-- Requires consent and validates all signup fields on the server.
+- Clearly describes the collected information and validates signup fields on the server. Browser location permission is requested automatically; coordinates are included only when permission is granted.
 - Limits signups to 5 requests per IP per 15 minutes and admin logins to 8 per IP per 15 minutes.
 - Rejects duplicate email addresses.
 - Encrypts the complete submission store with AES-256-GCM. Submissions are saved in `data/submissions.enc`.

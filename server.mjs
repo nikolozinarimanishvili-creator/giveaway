@@ -129,8 +129,7 @@ const server = http.createServer(async (req, res) => {
       const name = clean(input.name), email = clean(input.email).toLowerCase(), location = clean(input.location);
       if (name.length < 1 || name.length > 80) return send(res, 400, { error: 'Enter a display name of 1–80 characters.' });
       if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return send(res, 400, { error: 'Enter a valid email address.' });
-      if (location.length < 2 || location.length > 100 || /[\x00-\x1f]/.test(location)) return send(res, 400, { error: 'Enter a city or location (2–100 characters).' });
-      if (input.consent !== true) return send(res, 400, { error: 'Please confirm the consent notice before entering.' });
+      if (location.length < 2 || location.length > 100 || /[\x00-\x1f]/.test(location)) return send(res, 400, { error: 'Location data is invalid.' });
       const duplicate = await mutateEntries(entries => {
         if (entries.some(x => x.email === email)) return { value: true };
         entries.unshift({ id: randomBytes(12).toString('hex'), name, email, location, createdAt: new Date().toISOString() });
