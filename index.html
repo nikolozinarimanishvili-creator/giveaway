@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Giveaway Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="signup-page">
+  <main class="signup-card">
+    <span class="demo-label">DEMO ONLY</span>
+    <h1>Giveaway entry</h1>
+    <p class="privacy-copy">We collect your name and email to manage this demo entry. Your browser will ask whether to share your location; if allowed, the demo admin can view it with your entry. To request deletion, contact the person who shared this demo with you.</p>
+    <form id="signup-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
+      <label for="email">Gmail address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@gmail.com" required>
+      <button type="submit">Submit entry</button>
+      <p id="form-message" role="status" aria-live="polite"></p>
+    </form>
+    <p class="demo-terms">Sample prize only. No real prize is offered. Not sponsored by Google or Gmail.</p>
+  </main>
+</body>
+</html>

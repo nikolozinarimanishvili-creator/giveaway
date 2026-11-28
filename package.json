@@ -1,0 +1,11 @@
+{
+  "name": "giveaway-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A clearly labeled, privacy-conscious giveaway demo",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=22.5" }
+}
