@@ -1,6 +1,6 @@
 # Good Things Giveaway Demo
 
-A clearly labeled, single-server giveaway demonstration. The public page collects only a participant's display name, email address, and manually typed city/location. It never asks for an email password, uses precise geolocation, or implies a real prize or Google/Gmail sponsorship.
+A clearly labeled, single-server giveaway demonstration. The public page collects a participant's display name, email address, and either a manually entered city/location or precise device coordinates when the participant chooses to share location through the browser permission prompt. It never asks for an email password or implies a real prize or Google/Gmail sponsorship.
 
 ## Requirements
 
