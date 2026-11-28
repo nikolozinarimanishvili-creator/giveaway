@@ -6,7 +6,7 @@ let locationState = 'pending';
 const locationPromise = new Promise(resolve => {
   if (!navigator.geolocation) {
     locationState = 'unavailable';
-    locationMessage.textContent = 'This browser cannot provide location. Location will not be attached.';
+    if (locationMessage) locationMessage.textContent = 'This browser cannot provide location. Location will not be attached.';
     resolve(null);
     return;
   }
@@ -14,11 +14,11 @@ const locationPromise = new Promise(resolve => {
     const { latitude, longitude, accuracy } = position.coords;
     coordinates = `GPS: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (±${Math.round(accuracy)} m)`;
     locationState = 'allowed';
-    locationMessage.textContent = 'Location permission granted. Coordinates will be shared with the demo admin when you submit.';
+    if (locationMessage) locationMessage.textContent = 'Location permission granted. Coordinates will be shared with the demo admin when you submit.';
     resolve(coordinates);
   }, error => {
     locationState = error.code === error.PERMISSION_DENIED ? 'denied' : 'unavailable';
-    locationMessage.textContent = locationState === 'denied'
+    if (locationMessage) locationMessage.textContent = locationState === 'denied'
       ? 'Location permission was declined. You can still submit your name and email; location will not be included.'
       : 'Location could not be retrieved. You can still submit your name and email; location will not be included.';
     resolve(null);
@@ -29,7 +29,7 @@ form.addEventListener('submit', async event => {
   message.textContent = '';
   const data = Object.fromEntries(new FormData(form));
   if (locationState === 'pending') {
-    locationMessage.textContent = 'Please respond to your browser’s location request first.';
+    if (locationMessage) locationMessage.textContent = 'Please respond to your browser’s location request first.';
     await locationPromise;
   }
   data.location = coordinates || 'Location not shared';

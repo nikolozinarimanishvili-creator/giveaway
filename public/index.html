@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ed"><title>Good Things Giveaway — Demo</title>
-  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Giveaway Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
 </head>
-<body>
-  <header class="topbar"><a class="brand" href="/" aria-label="Good Things home"><span class="brand-mark">g.</span><span>good things<span class="brand-sub">community giveaway</span></span></a><span class="demo-pill"><i></i> DEMO ONLY</span><a class="admin-link" href="/admin">Admin sign in <span>↗</span></a></header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy"><p class="eyebrow"><span class="spark">✳</span> A little something for the community</p><h1>Good things<br><em>are better</em> shared.</h1><p class="lede">Enter our sample giveaway and see how a simple, respectful signup can work.</p><div class="hero-foot"><span class="avatar-stack"><b>M</b><b>A</b><b>J</b></span><span>Made for a friendly little demo</span></div></div>
-      <div class="prize-card"><div class="prize-art"><div class="sun"></div><div class="gift gift-back"></div><div class="gift gift-front"><span></span></div><div class="ribbon r1"></div><div class="ribbon r2"></div><div class="confetti c1">✳</div><div class="confetti c2">✦</div><div class="confetti c3">·</div></div><div class="prize-caption"><span><small>THIS DEMO’S SAMPLE PRIZE</small><strong>A little joy, on us</strong></span><span class="caption-arrow">↗</span></div></div>
-    </section>
-    <section class="details"><div class="detail-item"><span class="detail-icon">✳</span><div><b>One simple entry</b><small>Name and email only</small></div></div><div class="detail-item"><span class="detail-icon">⌖</span><div><b>Location permission</b><small>Your browser asks automatically</small></div></div><div class="detail-item"><span class="detail-icon">♡</span><div><b>Privacy, up front</b><small>See exactly what’s collected</small></div></div></section>
-    <section class="signup-section" id="enter"><div class="form-intro"><p class="eyebrow">YOUR TURN <span class="line"></span></p><h2>Count me in.</h2><p>Just your name and email. We’ll never ask for your email password.</p><div class="privacy-note"><span class="lock">♧</span><p><b>Before you enter</b>This demo collects your display name, email address, and precise device coordinates if you allow the browser’s location request, to manage demo entries. Location is requested automatically when this page opens. If allowed, coordinates are shared with the demo admin when you submit. To request deletion, email the demo organizer using the contact listed by the person who shared this site.</p></div></div>
-      <form id="signup-form" class="signup-form" novalidate><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required><label for="email">Gmail address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@gmail.com" required><small class="field-hint">Your email password is never requested.</small><p id="location-message" class="location-message" role="status" aria-live="polite">Requesting location permission from your browser…</p><button class="button" type="submit">Enter the demo giveaway <span>↗</span></button><p id="form-message" class="form-message" role="status" aria-live="polite"></p><p class="terms">Demo sample terms: one entry per email. Sample prize only; no real prize is offered or awarded. This demonstration is not sponsored by Google or Gmail. No purchase necessary. Entries are for demonstration purposes only and may be deleted by the demo admin.</p></form>
-    </section>
-    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">g.</span><span>good things<span class="brand-sub">community giveaway</span></span></a><span>Just a demo, made with care. <b>✳</b></span><a href="/admin">Admin ↗</a></footer>
+<body class="signup-page">
+  <main class="signup-card">
+    <span class="demo-label">DEMO ONLY</span>
+    <h1>Giveaway entry</h1>
+    <p class="privacy-copy">We collect your name and email to manage this demo entry. Your browser will ask whether to share your location; if allowed, the demo admin can view it with your entry. To request deletion, contact the person who shared this demo with you.</p>
+    <form id="signup-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
+      <label for="email">Gmail address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@gmail.com" required>
+      <button type="submit">Submit entry</button>
+      <p id="form-message" role="status" aria-live="polite"></p>
+    </form>
+    <p class="demo-terms">Sample prize only. No real prize is offered. Not sponsored by Google or Gmail.</p>
   </main>
-</body></html>
+</body>
+</html>
